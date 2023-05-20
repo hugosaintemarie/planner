@@ -1,19 +1,19 @@
 export const state = () => ({
-    list: [],
+  list: [],
 });
 
 export const mutations = {
-    add(state, action) {
-        console.log(action);
-        state.list.push(action);
-    },
-    undo(state) {
-        console.log('undo', state);
-    },
+  add(state, action) {
+    console.log(action);
+    state.list.push(action);
+  },
+  undo(state) {
+    console.log('undo', state);
+  },
 };
 
 export const actions = {
-    undo({ commit }) {
-        commit('undo');
-    },
+  undo({ commit }) {
+    commit('undo');
+  },
 };
