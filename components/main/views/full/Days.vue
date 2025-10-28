@@ -47,12 +47,12 @@
 </template>
 
 <script>
-import vClickOutside from 'v-click-outside';
+// import vClickOutside from 'v-click-outside';
 
 export default {
-  directives: {
-    clickOutside: vClickOutside.directive,
-  },
+  // directives: {
+  //   clickOutside: vClickOutside.directive,
+  // },
   data() {
     return {
       weekdays: [

@@ -134,7 +134,7 @@
 </template>
 
 <script>
-import vClickOutside from 'v-click-outside';
+// import vClickOutside from 'v-click-outside';
 
 import {
   addDays,
@@ -154,9 +154,9 @@ import {
 } from 'date-fns';
 
 export default {
-  directives: {
-    clickOutside: vClickOutside.directive,
-  },
+  // directives: {
+  //   clickOutside: vClickOutside.directive,
+  // },
   data() {
     return {
       mousedown: false,

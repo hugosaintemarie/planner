@@ -94,12 +94,17 @@
 </template>
 
 <script>
-import vClickOutside from 'v-click-outside';
+// import vClickOutside from 'v-click-outside';
+import { calendarStore } from '@/stores/calendars';
+import { viewStore } from '@/stores/views';
+
+const store = calendarStore();
+const views = viewStore();
 
 export default {
-  directives: {
-    clickOutside: vClickOutside.directive,
-  },
+  // directives: {
+  //   clickOutside: vClickOutside.directive,
+  // },
   data() {
     return {
       openNav: null,
@@ -161,26 +166,26 @@ export default {
             [
               {
                 title: 'Week view',
-                checked: this.$store.state.views.selected === 'week',
+                checked: views.selected === 'week',
                 shortcut: 'W',
                 onclick: () => {
-                  this.$store.dispatch('views/select', 'week');
+                  store.dispatch('views/select', 'week');
                 },
               },
               {
                 title: 'Full view',
-                checked: this.$store.state.views.selected === 'full',
+                checked: views.selected === 'full',
                 shortcut: 'F',
                 onclick: () => {
-                  this.$store.dispatch('views/select', 'full');
+                  store.dispatch('views/select', 'full');
                 },
               },
               {
                 title: 'Linear view',
-                checked: this.$store.state.views.selected === 'linear',
+                checked: views.selected === 'linear',
                 shortcut: 'L',
                 onclick: () => {
-                  this.$store.dispatch('views/select', 'linear');
+                  store.dispatch('views/select', 'linear');
                 },
               },
             ],
@@ -188,9 +193,9 @@ export default {
               {
                 title: 'Show/hide days',
                 selectable: true,
-                entries: this.$store.getters['views/days'],
+                entries: views.days,
                 onchildclick: (index) => {
-                  this.$store.dispatch('views/toggleDay', index);
+                  store.dispatch('views/toggleDay', index);
                 },
               },
               {

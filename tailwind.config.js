@@ -1,13 +1,6 @@
-// const colors = require('tailwindcss/colors');
-
-module.exports = {
-  content: [],
-  darkMode: 'class',
-  theme: {
-    extend: {},
-  },
-  variants: {
-    extend: {},
-  },
-  plugins: [],
+/** @type {import('tailwindcss').Config} */
+export const content = ['./pages/**/*.vue', './layouts/**/*.vue', './app.vue'];
+export const theme = {
+  extend: {},
 };
+export const plugins = [];
